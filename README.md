@@ -1,12 +1,25 @@
+<div align="center">
+
 # hot-topic-video
 
 [![skills.sh](https://skills.sh/b/easysir10/hot-topic-video)](https://skills.sh/easysir10/hot-topic-video)
 
-English version: [README.en.md](README.en.md)（本页为中文版）
+[English](README.en.md) | 简体中文
 
-把当天的热榜变成能发布的短视频的 Agent 技能。它抓取知乎、今日头条、B站、百度的热榜，筛出 8 个选题让你挑，再用 ChatCut 把选中的题逐个做成竖屏短视频。你看过、确认之后才导出，全程不自动发布。
+把当天的热榜变成能发布的短视频的 Agent 技能。抓取知乎、今日头条、B站、百度的热榜，筛出 8 个选题让你挑，再用 ChatCut 把选中的题逐个做成竖屏短视频。看过、确认之后才导出，全程不自动发布。
 
 技能遵循 [Agent Skills](https://agentskills.io) 标准，可以在 Claude Code、Codex、Cursor、OpenCode、Gemini CLI、GitHub Copilot、ZCode 等 Agent 里使用。
+
+</div>
+
+## 特性
+
+- **四榜聚合**：一次抓取知乎、头条、B站、百度热榜，按榜单数据排热度
+- **四类选题**：科学原理、生活常识与实用技巧、骗局拆解、健康误区；时政、军事、案件等敏感题自动排除
+- **热度优先**：没有新闻由头的常青冷知识不冒充热门，单榜 20 名开外不入选
+- **选题去重**：每天确认的选题自动记录，同主题、同事件不再重复出题
+- **风格确认**：每条视频给推荐风格和备选，优先用 ChatCut 内置风格库，用户确认后才制作
+- **本地导出**：1080×1920 MP4 本地导出不扣积分，明确说导出才导
 
 ## 它怎么工作
 
@@ -38,11 +51,13 @@ English version: [README.en.md](README.en.md)（本页为中文版）
 npx skills add easysir10/hot-topic-video -g
 ```
 
-`-g` 装到用户目录，所有项目都能用；去掉就只装到当前项目。命令会列出它检测到的 Agent 让你选，也可以直接指定：
+`-g` 装到用户目录，所有项目都能用；去掉就只装到当前项目。命令会列出它检测到的 Agent 让你勾选：默认预选上一次的勾选（第一次安装是 Claude Code、OpenCode、Codex、Grok 四个）。只想装到固定的几个，用 `-a` 直接指定，跳过勾选：
 
 ```bash
-npx skills add easysir10/hot-topic-video -g -a claude-code codex cursor
+npx skills add easysir10/hot-topic-video -g -a claude-code codex
 ```
+
+要改默认勾选，交互勾选一次只留需要的即可，之后每次都会沿用；这份记录存在 `~/.agents/.skill-lock.json` 的 `lastSelectedAgents` 字段里，删掉该字段会回到 CLI 默认。
 
 以后更新：
 
@@ -138,8 +153,6 @@ Copy-Item -Recurse -Force "$env:TEMP\hot-topic-video\skills\hot-topic-video" "$H
 | 选题规则、筛选条件、流程步骤 | `skills/hot-topic-video/SKILL.md` |
 | 已做选题的记录（出选题时自动去重用） | `skills/hot-topic-video/records/topic-history.md` |
 
-给 Agent 看的文件都有英文镜像（`SKILL.en.md`、`references/*.en.md`、`records/topic-history.en.md`），改了中文版记得同步英文版。
-
 音色和字幕样式两项默认是“待定”。第一次做完、选定之后把名字填进 `account-profile.md`，之后每次才会沿用同一个。
 
 用方式一或方式二安装的技能是仓库的副本，更新时本地改动会被覆盖，`account-profile.md` 里填好的配置和 `records/topic-history.md` 里积累的选题记录会一起丢。想长期保留自己的配置和选题记录，用方式三安装，或者按下面“开发”一节做链接。
@@ -186,23 +199,20 @@ ChatCut 的旁白按每千字符 0.8 积分计，一条 60 秒的视频旁白大
 ```text
 hot-topic-video/
 ├── skills/hot-topic-video/            技能本体，安装时拷贝的就是这个目录
-│   ├── SKILL.md                       给 Agent 看的流程指令（中文版）
-│   ├── SKILL.en.md                    流程指令英文版
+│   ├── SKILL.md                       给 Agent 看的流程指令
 │   ├── references/
-│   │   ├── style-menu.md              四类选题对应的风格（中文版）
-│   │   ├── style-menu.en.md           风格规格英文版
-│   │   ├── account-profile.md         账号固定元素（中文版，运行时改这个）
-│   │   └── account-profile.en.md      账号固定元素英文版
+│   │   ├── style-menu.md              四类选题对应的风格
+│   │   └── account-profile.md         账号固定元素
 │   ├── records/
-│   │   ├── topic-history.md           每日已确认选题的记录，出选题时用来去重
-│   │   └── topic-history.en.md        记录规则的英文说明（记录只写 topic-history.md）
+│   │   └── topic-history.md           每日已确认选题的记录，出选题时用来去重
 │   └── scripts/
 │       ├── fetch_hot_lists.py
 │       └── find_sources.py
 ├── .claude-plugin/marketplace.json    Claude Code 插件市场，Codex 也读这份
 ├── .codex-plugin/plugin.json          Codex 插件清单
 ├── gemini-extension.json              Gemini CLI 扩展清单
-└── README.md
+├── README.md
+└── README.en.md
 ```
 
 ### 本地调试
@@ -225,7 +235,7 @@ New-Item -ItemType Junction -Path "$HOME\.agents\skills\hot-topic-video" -Target
 
 ### 改版本号
 
-版本号写在四处，发布新版本时要一起改：`.claude-plugin/marketplace.json`、`.codex-plugin/plugin.json`、`gemini-extension.json`，以及 `skills/hot-topic-video/SKILL.md` 里的 `metadata.version`。改完把 `SKILL.en.md` 的 `metadata.version` 同步成一样的。
+版本号写在四处，发布新版本时要一起改：`.claude-plugin/marketplace.json`、`.codex-plugin/plugin.json`、`gemini-extension.json`，以及 `skills/hot-topic-video/SKILL.md` 里的 `metadata.version`。
 
 ### 提交与发布
 

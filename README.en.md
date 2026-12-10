@@ -1,12 +1,27 @@
+<div align="center">
+
 # hot-topic-video
 
 [![skills.sh](https://skills.sh/b/easysir10/hot-topic-video)](https://skills.sh/easysir10/hot-topic-video)
 
-Chinese version: [README.md](README.md). This is the English mirror; keep both in sync when editing.
+English | [简体中文](README.md)
 
-An Agent skill that turns each day's trending lists into publishable short videos. It fetches the trending lists of Zhihu, Toutiao (Today's Headlines), Bilibili and Baidu, shortlists 8 topics for you to pick, then turns each chosen topic into a vertical short video with ChatCut. Nothing is exported until you have watched and confirmed; nothing is ever auto-published.
+An agent skill that turns each day's trending lists into publishable short videos. It fetches the trending lists of Zhihu, Toutiao, Bilibili and Baidu, shortlists 8 topics for you to pick, then turns each chosen topic into a vertical short video with ChatCut. Nothing exports until you have reviewed and confirmed; nothing ever auto-publishes.
 
-The skill follows the [Agent Skills](https://agentskills.io) standard and works in Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, ZCode and other agents.
+Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, ZCode and other agents.
+
+</div>
+
+## Features
+
+- **Four lists, one pass**: fetches Zhihu, Toutiao, Bilibili and Baidu trending lists and ranks topics by on-list evidence
+- **Four topic categories**: science principles, daily-life tips, scam breakdowns, health myths; politics, military and criminal-case topics are filtered out automatically
+- **Heat first**: evergreen trivia without a news hook never poses as a hot topic, and single-list topics below rank 20 don't make the cut
+- **Automatic dedup**: every confirmed topic is recorded; same-subject and same-event topics never come up twice
+- **Style confirmation**: each video gets a recommended style plus alternatives from ChatCut's built-in style catalog; production starts only after you confirm
+- **Local export**: 1080×1920 MP4 exported locally at no credit cost, only on your explicit say-so
+
+The videos themselves are in Chinese and target Chinese platforms, so the skill's on-screen output (topic listings, reports, captions) is presented in Chinese. Requests and replies in English work throughout.
 
 ## How it works
 
@@ -14,9 +29,9 @@ Three steps; each step pauses and waits for your reply:
 
 | Step | What the skill does | What you do |
 | --- | --- | --- |
-| 1 Pick topics | Fetch four trending lists, exclude previously covered topics, filter out sensitive ones (politics, military, criminal cases), verify sources by opening each one, present the top 8 | Reply with numbers, e.g. "做 1 和 3" (do #1 and #3) |
-| 2 Produce | Create a ChatCut project per topic, generate voiceover, visuals and subtitles, plus publish copy | Review and comment, or say "下一条" (next one) |
-| 3 Export | Export the items you name as 1080×1920 MP4 | Say "导出" (export) explicitly to export |
+| 1 Pick topics | Fetch four trending lists, exclude previously covered topics, filter out sensitive ones (politics, military, criminal cases), verify sources by opening each one, present the top 8 | Reply with numbers, e.g. "do 1 and 3" |
+| 2 Produce | Create a ChatCut project per topic, generate voiceover, visuals and subtitles, plus publish copy | Review and comment, or ask for the next one |
+| 3 Export | Export the items you name as 1080×1920 MP4 | Export happens only on your explicit "export" |
 
 Publishing to Douyin or other platforms is out of scope. The videos are AI-generated; make the platform-required declaration when publishing.
 
@@ -38,11 +53,13 @@ One command installs into Claude Code, Codex, Cursor and dozens of other agents.
 npx skills add easysir10/hot-topic-video -g
 ```
 
-`-g` installs to your user directory for all projects; drop it to install only into the current project. The command lists detected agents to choose from, or specify directly:
+`-g` installs to your user directory for all projects; drop it to install only into the current project. The command lists detected agents for you to tick: it pre-selects your previous choice (first install defaults to Claude Code, OpenCode, Codex and Grok). To install to a fixed set, pass them via `-a` and skip the prompt:
 
 ```bash
-npx skills add easysir10/hot-topic-video -g -a claude-code codex cursor
+npx skills add easysir10/hot-topic-video -g -a claude-code codex
 ```
+
+To change the pre-selection, tick only the ones you want once — that choice is remembered from then on. It is stored in the `lastSelectedAgents` field of `~/.agents/.skill-lock.json`; delete that field to fall back to the CLI defaults.
 
 To update later:
 
@@ -107,27 +124,25 @@ These commands install to `~/.agents/skills/`, which Codex, ZCode and others all
 
 ### Triggering
 
-Say "今天有什么热点可以做视频" (any hot topics today for a video?) in the conversation. Or invoke manually: type `/hot-topic-video` in ZCode, `$hot-topic-video` in Codex. English requests like "any hot topics for a short video today?" also trigger it — the skill's description is bilingual.
+Ask in your conversation, e.g. "any hot topics I can turn into a short video today?" — requests in either language trigger the skill. You can also invoke it manually: type `/hot-topic-video` in ZCode, `$hot-topic-video` in Codex.
 
 ### A full run
 
-1. You say: any hot topics today for a video?
-2. The skill fetches lists, filters, verifies, then presents 8 topics, each with category, suggested style, estimated duration, heat, sources and hook:
+1. You ask: any hot topics for a video today?
+2. The skill fetches lists, filters, verifies, then presents 8 topics, each with category, suggested style, estimated duration, heat, sources and hook. Example (shown translated; the actual listing is in Chinese):
 
    ```text
-   1. 85岁老人半年签了107个"货到付款"快递，这套路怎么识破？
-      类型：骗局拆解 ｜ 建议风格：警示揭秘 ｜ 预计 45 秒
-      热度：百度第 2、知乎第 5
-      来源：澎湃号·媒体（已读）、中华网（已读）
-      吸引点：家里有老人就容易中招，看完能马上提醒家人
+   1. An 85-year-old signed 107 "cash-on-delivery" parcels in six months — how does the scam work?
+      Category: scam breakdown | Suggested style: Warning Exposé | Est. 45 s
+      Heat: #2 on Baidu, #5 on Zhihu
+      Sources: The Paper (read), China.com (read)
+      Hook: if you have elders at home this could hit them — warn them today
    ```
 
-   (The listing is the actual product copy, so it stays in Chinese.)
-
-3. You reply: 做 1 和 3 (do #1 and #3). As many as you pick. The skill records the chosen topics into the topic history, so they never come up again.
+3. You reply with the numbers, e.g. "do 1 and 3" — as many as you pick. The skill records the chosen topics into its topic history, so they never come up again.
 4. The skill presents a recommended style plus alternatives per video (picked from ChatCut's built-in style catalog first), together with the estimated credit cost, and waits for your confirmation before producing. After each video it stops with the project name, full voiceover and publish copy.
-5. You review. To change something say "第 3 条字幕太小" (subtitles on #3 too small); it fixes and stops again. When satisfied say "下一条" (next one).
-6. After reviewing everything you say: 导出第 1 条 (export #1). The skill exports the MP4 and gives you the path.
+5. You review. Ask for changes ("subtitles on #3 are too small"); it fixes and stops again for your review. When satisfied, move to the next one.
+6. After reviewing everything, say "export #1". The skill exports the MP4 and gives you the path.
 
 If you only want topics for now, don't reply with numbers after the step-2 list.
 
@@ -136,15 +151,15 @@ If you only want topics for now, don't reply with numbers after the step-2 list.
 | To change | Edit |
 | --- | --- |
 | Visual & tone style of the four categories | `skills/hot-topic-video/references/style-menu.md` |
-| Voiceover voice, subtitle style, ending CTA | `skills/hot-topic-video/references/account-profile.md` |
+| Voiceover voice, subtitle style, ending call-to-action | `skills/hot-topic-video/references/account-profile.md` |
 | Topic rules, filters, process steps | `skills/hot-topic-video/SKILL.md` |
-| Record of covered topics (auto-dedup) | `skills/hot-topic-video/records/topic-history.md` |
+| Record of covered topics (used for automatic dedup) | `skills/hot-topic-video/records/topic-history.md` |
 
-Agent-facing files have English mirrors (`SKILL.en.md`, `references/*.en.md`, `records/topic-history.en.md`); when you change a Chinese file, sync its mirror.
+Agent-facing files are documented in Chinese only; agents read them fine, and the skill's bilingual `description` handles English triggering. Runtime edits — the account profile settings and the topic history entries — always go into the canonical files listed above.
 
-Voice and subtitle style default to "待定" (TBD). After the first production run, fill the chosen names into `account-profile.md` and they will be reused from then on.
+Voice and subtitle style default to "TBD". After the first production run, fill the chosen names into `account-profile.md` and they will be reused from then on.
 
-Skills installed via options 1 or 2 are repo copies; updating overwrites local changes — including your `account-profile.md` settings and the accumulated `records/topic-history.md`. To keep your own configuration and topic history long-term, install via option 3 or symlink as described in "Development" below.
+Skills installed via options 1 or 2 are repo copies; updating overwrites local changes — including your account profile settings and the accumulated topic history. To keep your own configuration and topic history long-term, install via option 3 or symlink as described in "Development" below.
 
 ## Scripts
 
@@ -153,7 +168,7 @@ Both scripts run standalone; see each file's header for parameters.
 | Script | What it does | Example |
 | --- | --- | --- |
 | `scripts/fetch_hot_lists.py` | Fetch the four trending lists, output unified items | `python -I scripts/fetch_hot_lists.py --limit 30` |
-| `scripts/find_sources.py` | Find news links for a topic via Baidu News search | `python -I scripts/find_sources.py "顺丰 货到付款 回应"` |
+| `scripts/find_sources.py` | Find news links for a topic via Baidu News search | `python -I scripts/find_sources.py "<topic keywords>"` |
 
 Add `--format json` to `fetch_hot_lists.py` to get links and full summaries. Both scripts share exit codes: 0 success, 1 no results, 2 bad arguments.
 
@@ -171,7 +186,7 @@ The current conversation isn't connected to ChatCut, so step 2 can't run. Move t
 
 ### A trending topic I don't want
 
-The exclusion rules live in the "筛选" (filter) section of `skills/hot-topic-video/SKILL.md`; edit them directly.
+The exclusion rules live in the Filter section of `skills/hot-topic-video/SKILL.md`; edit them directly.
 
 ### Why isn't a hot topic in the list
 
@@ -188,23 +203,20 @@ ChatCut voiceover costs 0.8 credits per 1,000 characters — roughly 0.2 credits
 ```text
 hot-topic-video/
 ├── skills/hot-topic-video/            the skill itself; this directory gets copied on install
-│   ├── SKILL.md                       process instructions for the agent (Chinese, canonical)
-│   ├── SKILL.en.md                    English mirror of the instructions
+│   ├── SKILL.md                       process instructions for the agent (Chinese)
 │   ├── references/
-│   │   ├── style-menu.md              styles for the four categories (Chinese, canonical)
-│   │   ├── style-menu.en.md           English mirror of style specs
-│   │   ├── account-profile.md         account constants (Chinese; the file edited at runtime)
-│   │   └── account-profile.en.md      English mirror of account constants
+│   │   ├── style-menu.md              styles for the four categories (Chinese)
+│   │   └── account-profile.md         account constants (Chinese; the file edited at runtime)
 │   ├── records/
-│   │   ├── topic-history.md           daily record of confirmed topics, used for dedup
-│   │   └── topic-history.en.md        English explanation of the rules (entries go only into topic-history.md)
+│   │   └── topic-history.md           daily record of confirmed topics, used for dedup
 │   └── scripts/
 │       ├── fetch_hot_lists.py
 │       └── find_sources.py
 ├── .claude-plugin/marketplace.json    Claude Code plugin marketplace; Codex reads this too
 ├── .codex-plugin/plugin.json          Codex plugin manifest
 ├── gemini-extension.json              Gemini CLI extension manifest
-└── README.md
+├── README.md                          Chinese readme
+└── README.en.md                       this file
 ```
 
 ### Local development
@@ -227,7 +239,7 @@ New-Item -ItemType Junction -Path "$HOME\.agents\skills\hot-topic-video" -Target
 
 ### Version bumps
 
-The version lives in four places and must change together on release: `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, `gemini-extension.json`, and `metadata.version` in `skills/hot-topic-video/SKILL.md`. After changing them, sync the same version into `SKILL.en.md`.
+The version lives in four places and must change together on release: `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, `gemini-extension.json`, and `metadata.version` in `skills/hot-topic-video/SKILL.md`.
 
 ### Commit & release
 
