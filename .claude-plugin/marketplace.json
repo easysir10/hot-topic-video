@@ -12,7 +12,7 @@
       "name": "hot-topic-video",
       "source": "./",
       "description": "每日热点选题与短视频制作：抓取知乎、头条、B站、百度热榜，筛出前 5 个选题让人挑，再用 ChatCut 逐个做成竖屏短视频，用户看过确认后才导出，不自动发布。",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "homepage": "https://github.com/easysir10/hot-topic-video",
       "keywords": [
         "hot-topics",

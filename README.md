@@ -12,7 +12,7 @@
 
 | 步骤 | 技能做什么 | 你做什么 |
 | --- | --- | --- |
-| 1 出选题 | 抓四个热榜，筛掉时政、军事、案件等敏感题，逐个打开来源核实，列出前 5 个 | 回复编号，比如“做 1 和 3” |
+| 1 出选题 | 抓四个热榜，排除做过的题，筛掉时政、军事、案件等敏感题，逐个打开来源核实，列出前 5 个 | 回复编号，比如“做 1 和 3” |
 | 2 制作 | 每个选题建一个 ChatCut 项目，生成旁白、画面和字幕，附上发布文案 | 看片提意见，或说“下一条” |
 | 3 导出 | 按你指定的条目导出 1080×1920 的 MP4 | 明确说“导出”才导出 |
 
@@ -120,7 +120,7 @@ Copy-Item -Recurse -Force "$env:TEMP\hot-topic-video\skills\hot-topic-video" "$H
       吸引点：家里有老人就容易中招，看完能马上提醒家人
    ```
 
-3. 你回复：做 1 和 3。选几个就做几条。
+3. 你回复：做 1 和 3。选几个就做几条。技能会把选中的题记进选题记录，之后不再出重复的题。
 4. 技能先告诉你这一批预计扣多少 ChatCut 积分，你同意后才开始制作。每做完一条就停下来，给出项目名、旁白全文和发布文案。
 5. 你看片。要改就说“第 3 条字幕太小”，技能改完再停下来；满意就说“下一条”。
 6. 全部看完后你说：导出第 1 条。技能导出 MP4 并告诉你文件路径。
@@ -134,10 +134,11 @@ Copy-Item -Recurse -Force "$env:TEMP\hot-topic-video\skills\hot-topic-video" "$H
 | 四类选题的画面和语气风格 | `skills/hot-topic-video/references/style-menu.md` |
 | 旁白音色、字幕样式、结尾引导语 | `skills/hot-topic-video/references/account-profile.md` |
 | 选题规则、筛选条件、流程步骤 | `skills/hot-topic-video/SKILL.md` |
+| 已做选题的记录（出选题时自动去重用） | `skills/hot-topic-video/records/topic-history.md` |
 
 音色和字幕样式两项默认是“待定”。第一次做完、选定之后把名字填进 `account-profile.md`，之后每次才会沿用同一个。
 
-用方式一或方式二安装的技能是仓库的副本，更新时本地改动会被覆盖。想长期保留自己的配置，用方式三安装，或者按下面“开发”一节做链接。
+用方式一或方式二安装的技能是仓库的副本，更新时本地改动会被覆盖，`account-profile.md` 里填好的配置和 `records/topic-history.md` 里积累的选题记录会一起丢。想长期保留自己的配置和选题记录，用方式三安装，或者按下面“开发”一节做链接。
 
 ## 脚本
 
@@ -166,6 +167,10 @@ Copy-Item -Recurse -Force "$env:TEMP\hot-topic-video\skills\hot-topic-video" "$H
 
 选题的排除规则在 `skills/hot-topic-video/SKILL.md` 的“筛选”一节，直接增删。
 
+### 为什么某个热点没有出现在列表里
+
+可能之前做过：每天确认的选题都记录在 `skills/hot-topic-video/records/topic-history.md`，和已做选题同主题、同事件的题不再列出。确实要做某道做过的题的新进展，回复时点名说明即可。
+
 ### 制作要花多少积分
 
 ChatCut 的旁白按每千字符 0.8 积分计，一条 60 秒的视频旁白大约 0.2 积分。其余消耗按用量浮动，所以技能会在生成前先报价。
@@ -181,6 +186,8 @@ hot-topic-video/
 │   ├── references/
 │   │   ├── style-menu.md              四类选题对应的风格
 │   │   └── account-profile.md         账号固定元素
+│   ├── records/
+│   │   └── topic-history.md           每日已确认选题的记录，出选题时用来去重
 │   └── scripts/
 │       ├── fetch_hot_lists.py
 │       └── find_sources.py
