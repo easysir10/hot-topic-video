@@ -1,13 +1,15 @@
 ---
 name: hot-topic-video
-description: 每日热点选题与短视频制作：抓取知乎、头条、B站、百度热榜，筛出前 8 个选题让用户挑，再把选中的题用 ChatCut 逐个做成竖屏短视频，用户看过确认后才导出，不自动发布。用户提到热点选题、今日选题、有什么热点、做短视频、科普视频、避坑视频、用 ChatCut 做视频，或想从热搜里找视频题材时使用。
-compatibility: 需要 Python 3.8 及以上，需要能访问知乎、今日头条、B站、百度；第二步需要当前环境里有 ChatCut 的工具。
+description: 每日热点选题与短视频制作：抓取知乎、头条、B站、百度热榜，筛出前 8 个选题让用户挑，再把选中的题用 ChatCut 逐个做成竖屏短视频，用户看过确认后才导出，不自动发布。用户提到热点选题、今日选题、有什么热点、做短视频、科普视频、避坑视频、用 ChatCut 做视频，或想从热搜里找视频题材时使用。| Daily hot-topic selection and vertical short-video production: fetch trending lists from Zhihu, Toutiao, Bilibili and Baidu, shortlist the top 8 topics for the user to pick, then turn each confirmed topic into a 9:16 short video with ChatCut; export only after user review, never auto-publish. Use when the user mentions hot topics, today's trends, short-video ideas, science explainers, scam breakdowns, making videos with ChatCut, or wants video subjects from trending lists.
+compatibility: 需要 Python 3.8 及以上，需要能访问知乎、今日头条、B站、百度；第二步需要当前环境里有 ChatCut 的工具。| Requires Python 3.8+ and access to Zhihu, Toutiao, Bilibili and Baidu; step 2 requires ChatCut tools in the current environment.
 metadata:
   author: easysir10
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # 热点选题短视频
+
+English version: [SKILL.en.md](SKILL.en.md)（本页为中文版）
 
 把当天的热榜变成能发布的短视频，分三步：出选题、制作、导出。
 
