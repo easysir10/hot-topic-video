@@ -1,6 +1,10 @@
 ---
 name: hot-topic-video
 description: 每日热点选题与短视频制作：抓取知乎、头条、B站、百度热榜，筛出前 5 个选题让用户挑，再把选中的题用 ChatCut 逐个做成竖屏短视频，用户看过确认后才导出，不自动发布。用户提到热点选题、今日选题、有什么热点、做短视频、科普视频、避坑视频、用 ChatCut 做视频，或想从热搜里找视频题材时使用。
+compatibility: 需要 Python 3.8 及以上，需要能访问知乎、今日头条、B站、百度；第二步需要当前环境里有 ChatCut 的工具。
+metadata:
+  author: easysir10
+  version: "1.0.0"
 ---
 
 # 热点选题短视频
@@ -16,6 +20,8 @@ description: 每日热点选题与短视频制作：抓取知乎、头条、B站
 ```bash
 python -I scripts/fetch_hot_lists.py
 ```
+
+命令里的 `python` 在 macOS 和 Linux 上通常写作 `python3`，下同。
 
 四个榜各取前 15 条。想看更多加 `--limit 30`；需要条目的链接和完整摘要加 `--format json`。
 个别榜失败不影响其他榜，用成功的继续；全部失败就改用自己的联网搜索。
