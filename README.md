@@ -1,53 +1,217 @@
 # hot-topic-video
 
-把当天的热榜变成能发布的短视频的 Agent 技能。流程分三步：
+[![skills.sh](https://skills.sh/b/easysir10/hot-topic-video)](https://skills.sh/easysir10/hot-topic-video)
 
-1. 抓取知乎、头条、B站、百度热榜，筛出前 5 个选题，停下来等人挑。
-2. 把选中的选题用 ChatCut 逐个做成竖屏短视频，不导出，等人看片提意见。
-3. 人明确说"导出"才导出。不自动发布。
+把当天的热榜变成能发布的短视频的 Agent 技能。它抓取知乎、今日头条、B站、百度的热榜，筛出 5 个选题让你挑，再用 ChatCut 把选中的题逐个做成竖屏短视频。你看过、确认之后才导出，全程不自动发布。
 
-给 Agent 看的完整指令在 [SKILL.md](SKILL.md)。
+技能遵循 [Agent Skills](https://agentskills.io) 标准，可以在 Claude Code、Codex、Cursor、OpenCode、Gemini CLI、GitHub Copilot、ZCode 等 Agent 里使用。
+
+## 它怎么工作
+
+流程分三步，每一步做完都会停下来等你回复：
+
+| 步骤 | 技能做什么 | 你做什么 |
+| --- | --- | --- |
+| 1 出选题 | 抓四个热榜，筛掉时政、军事、案件等敏感题，逐个打开来源核实，列出前 5 个 | 回复编号，比如“做 1 和 3” |
+| 2 制作 | 每个选题建一个 ChatCut 项目，生成旁白、画面和字幕，附上发布文案 | 看片提意见，或说“下一条” |
+| 3 导出 | 按你指定的条目导出 1080×1920 的 MP4 | 明确说“导出”才导出 |
+
+发布到抖音等平台不在技能范围内。视频由 AI 生成，发布时请按平台要求声明。
+
+选题分四类：科学原理、生活常识与实用技巧、骗局拆解、健康误区。每类对应一种画面风格，风格菜单可以自己改。
+
+## 环境要求
+
+- Python 3.8 及以上。两个脚本只用标准库，不用安装依赖。
+- 能访问知乎、今日头条、B站、百度。
+- 第二步需要当前环境里有 ChatCut 的工具，比如装了 ChatCut 插件的 Codex 或 Claude Code。ChatCut 的 AI 旁白需要 ChatCut 的付费套餐。没有 ChatCut 时第一步照常可用。
 
 ## 安装
 
-把整个目录放进 Agent 读取技能的目录（比如 `~/.agents/skills/`），目录名保持 `hot-topic-video`：
+### 方式一：skills 命令行
 
-```sh
-git clone <仓库地址> ~/.agents/skills/hot-topic-video
+一条命令可以装到 Claude Code、Codex、Cursor 等几十个 Agent，需要 Node.js 22.20 及以上：
+
+```bash
+npx skills add easysir10/hot-topic-video -g
 ```
 
-脚本需要 Python 3.8 及以上，只用标准库。
+`-g` 装到用户目录，所有项目都能用；去掉就只装到当前项目。命令会列出它检测到的 Agent 让你选，也可以直接指定：
+
+```bash
+npx skills add easysir10/hot-topic-video -g -a claude-code codex cursor
+```
+
+以后更新：
+
+```bash
+npx skills update hot-topic-video
+```
+
+### 方式二：Agent 自带的插件机制
+
+Claude Code：
+
+```text
+/plugin marketplace add easysir10/hot-topic-video
+/plugin install hot-topic-video@easysir10-skills
+```
+
+Codex：
+
+```bash
+codex plugin marketplace add easysir10/hot-topic-video
+```
+
+然后在应用的插件页面里安装 `hot-topic-video`。
+
+Gemini CLI：
+
+```bash
+gemini extensions install https://github.com/easysir10/hot-topic-video
+```
+
+### 方式三：手动安装
+
+把仓库里的 `skills/hot-topic-video` 目录放进 Agent 读取技能的目录。目标目录已经存在时先删掉旧的。
+
+macOS / Linux：
+
+```bash
+git clone --depth 1 https://github.com/easysir10/hot-topic-video.git /tmp/hot-topic-video
+mkdir -p ~/.agents/skills
+cp -r /tmp/hot-topic-video/skills/hot-topic-video ~/.agents/skills/
+```
+
+Windows PowerShell：
+
+```powershell
+git clone --depth 1 https://github.com/easysir10/hot-topic-video.git "$env:TEMP\hot-topic-video"
+New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+Copy-Item -Recurse -Force "$env:TEMP\hot-topic-video\skills\hot-topic-video" "$HOME\.agents\skills\hot-topic-video"
+```
+
+上面的命令装到 `~/.agents/skills/`，Codex、ZCode 等都会读取这个目录。其他 Agent 的用户级目录：
+
+| Agent | 用户级技能目录 |
+| --- | --- |
+| Claude Code | `~/.claude/skills/` |
+| Cursor | `~/.cursor/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` |
+| OpenCode | `~/.config/opencode/skills/` |
 
 ## 使用
 
-在对话里说"今天有什么热点可以做视频"，或者用 `/hot-topic-video` 触发。之后按提示回复选题编号、看片提意见、说"导出"。
+### 触发
 
-## 目录
+在对话里说“今天有什么热点可以做视频”就会触发。也可以手动调用：ZCode 里输入 `/hot-topic-video`，Codex 里输入 `$hot-topic-video`。
 
-```text
-hot-topic-video/
-├── SKILL.md                   给 Agent 看的流程指令
-├── references/
-│   ├── style-menu.md          四类选题对应的风格
-│   └── account-profile.md     账号固定元素：音色、字幕样式、结尾引导语
-└── scripts/
-    ├── fetch_hot_lists.py     抓四个热榜，输出统一的条目
-    └── find_sources.py        用百度资讯搜索找一个话题的报道链接
-```
+### 一次完整的使用过程
 
-## 维护
+1. 你说：今天有什么热点可以做视频。
+2. 技能抓榜、筛选、核实，然后列出 5 个选题，每个选题带有类型、建议风格、预计时长、热度、来源和吸引点：
 
-- 改选题风格，编辑 `references/style-menu.md`。
-- 改音色、字幕样式、结尾引导语，编辑 `references/account-profile.md`。
-- 改流程规则，编辑 `SKILL.md`。
+   ```text
+   1. 85岁老人半年签了107个"货到付款"快递，这套路怎么识破？
+      类型：骗局拆解 ｜ 建议风格：警示揭秘 ｜ 预计 45 秒
+      热度：百度第 2、知乎第 5
+      来源：澎湃号·媒体（已读）、中华网（已读）
+      吸引点：家里有老人就容易中招，看完能马上提醒家人
+   ```
 
-两个脚本可以直接运行，参数说明见各文件开头：
+3. 你回复：做 1 和 3。选几个就做几条。
+4. 技能先告诉你这一批预计扣多少 ChatCut 积分，你同意后才开始制作。每做完一条就停下来，给出项目名、旁白全文和发布文案。
+5. 你看片。要改就说“第 3 条字幕太小”，技能改完再停下来；满意就说“下一条”。
+6. 全部看完后你说：导出第 1 条。技能导出 MP4 并告诉你文件路径。
 
-```sh
-python -I scripts/fetch_hot_lists.py
-python -I scripts/find_sources.py "顺丰 货到付款 老人 回应"
-```
+只要选题、暂时不做视频的话，看到第 2 步的列表后不回复编号即可。
+
+## 配置
+
+| 想改什么 | 改哪个文件 |
+| --- | --- |
+| 四类选题的画面和语气风格 | `skills/hot-topic-video/references/style-menu.md` |
+| 旁白音色、字幕样式、结尾引导语 | `skills/hot-topic-video/references/account-profile.md` |
+| 选题规则、筛选条件、流程步骤 | `skills/hot-topic-video/SKILL.md` |
+
+音色和字幕样式两项默认是“待定”。第一次做完、选定之后把名字填进 `account-profile.md`，之后每次才会沿用同一个。
+
+用方式一或方式二安装的技能是仓库的副本，更新时本地改动会被覆盖。想长期保留自己的配置，用方式三安装，或者按下面“开发”一节做链接。
+
+## 脚本
+
+两个脚本可以单独运行，参数说明见各文件开头。
+
+| 脚本 | 作用 | 示例 |
+| --- | --- | --- |
+| `scripts/fetch_hot_lists.py` | 抓四个热榜，输出统一的条目 | `python -I scripts/fetch_hot_lists.py --limit 30` |
+| `scripts/find_sources.py` | 用百度资讯搜索找一个话题的报道链接 | `python -I scripts/find_sources.py "顺丰 货到付款 回应"` |
+
+`fetch_hot_lists.py` 加 `--format json` 可以拿到每条的链接和完整摘要。两个脚本的退出码含义相同：0 表示成功，1 表示没拿到任何结果，2 表示参数错误。
 
 热榜和百度资讯搜索用的都是平台网页自己在用、没有公开承诺的接口。平台改版后某个榜可能失效，脚本会对那个榜单独报错，不影响其他榜。
 
-第二步需要当前环境里有 ChatCut 的工具，并用到 `chatcut-audio`、`chatcut-create-motion-graphics`、`chatcut-transcription` 这几个技能。
+## 常见问题
+
+### 抓榜全部失败
+
+脚本会打印每个榜的失败原因，常见原因是网络不通或者平台改版。这时技能会改用自己的联网搜索来出选题。
+
+### 提示“没有 ChatCut 工具”
+
+当前对话没连上 ChatCut，第二步做不了。换到装了 ChatCut 插件的对话里继续，把选中的选题编号带过去就行。
+
+### 热榜里出现了不想做的题
+
+选题的排除规则在 `skills/hot-topic-video/SKILL.md` 的“筛选”一节，直接增删。
+
+### 制作要花多少积分
+
+ChatCut 的旁白按每千字符 0.8 积分计，一条 60 秒的视频旁白大约 0.2 积分。其余消耗按用量浮动，所以技能会在生成前先报价。
+
+## 开发
+
+### 目录结构
+
+```text
+hot-topic-video/
+├── skills/hot-topic-video/            技能本体，安装时拷贝的就是这个目录
+│   ├── SKILL.md                       给 Agent 看的流程指令
+│   ├── references/
+│   │   ├── style-menu.md              四类选题对应的风格
+│   │   └── account-profile.md         账号固定元素
+│   └── scripts/
+│       ├── fetch_hot_lists.py
+│       └── find_sources.py
+├── .claude-plugin/marketplace.json    Claude Code 插件市场，Codex 也读这份
+├── .codex-plugin/plugin.json          Codex 插件清单
+├── gemini-extension.json              Gemini CLI 扩展清单
+└── README.md
+```
+
+### 本地调试
+
+把技能目录链接进 Agent 的技能目录，改完立即生效，不用重新安装。下面的命令都在仓库根目录执行。
+
+macOS / Linux：
+
+```bash
+mkdir -p ~/.agents/skills
+ln -s "$(pwd)/skills/hot-topic-video" ~/.agents/skills/hot-topic-video
+```
+
+Windows PowerShell：
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.agents\skills\hot-topic-video" -Target "$(Get-Location)\skills\hot-topic-video"
+```
+
+### 改版本号
+
+版本号写在四处，发布新版本时要一起改：`.claude-plugin/marketplace.json`、`.codex-plugin/plugin.json`、`gemini-extension.json`，以及 `skills/hot-topic-video/SKILL.md` 里的 `metadata.version`。
+
+### 提交与发布
+
+提交信息用 `feat:`、`fix:`、`docs:`、`chore:` 这类前缀。合并到 `main` 并推送到 GitHub 之后，上面的安装命令才会指向新版本。
