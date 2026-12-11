@@ -17,7 +17,7 @@ Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Cod
 - **Four lists, one pass**: fetches Zhihu, Toutiao, Bilibili and Baidu trending lists and ranks topics by on-list evidence
 - **Eight topic categories**: science principles, daily-life tips, scam breakdowns, health myths, plus four high-resonance kinds — people skills & boundaries, psychology & emotions, money habits & spending decisions, legal & rights basics; politics, military and criminal-case topics are filtered out automatically
 - **Heat first**: plain trivia never poses as a hot topic — counter-intuitive and broadly relatable evergreen topics qualify on their own merit and get flagged; single-list topics below rank 20 don't make the cut
-- **Retention first**: a counter-intuitive hook in the first 3 seconds, a unified cover and opening formula, and an end-of-video "next episode" teaser that chains videos into a series — every detail designed for watch-through
+- **Retention first**: a counter-intuitive hook in the first 3 seconds, a unified cover and opening formula, and an end-of-video follow call-to-action — every detail designed for watch-through
 - **Automatic dedup**: every confirmed topic is recorded; same-subject and same-event topics never come up twice
 - **Style confirmation**: each video gets a recommended style plus alternatives from ChatCut's built-in style catalog; production starts only after you confirm
 - **Local export**: 1080×1920 MP4 exported locally at no credit cost, only on your explicit say-so
