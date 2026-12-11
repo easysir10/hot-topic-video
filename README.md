@@ -174,7 +174,7 @@ Copy-Item -Recurse -Force "$env:TEMP\hot-topic-video\skills\hot-topic-video" "$H
 
 ### 技能反过来向我要热点或素材
 
-出选题是技能的第一步，触发后它应该自动抓榜，不需要你提供任何素材。遇到这种回复，多半是没执行第一步：重开对话再触发一次，或明确说“先运行 SKILL.md 第一步的抓榜脚本”。
+出选题是技能的第一步，触发后它应该自动抓榜，不需要你提供任何素材。遇到这种回复，先确认已装的是 1.3.3 及以上（SKILL.md 开头有“这是主动型流程”一段，`npx skills update hot-topic-video` 更新），再重开对话触发；还不行就明确说“先运行 SKILL.md 第一步的抓榜脚本”。
 
 ### 抓榜全部失败
 
