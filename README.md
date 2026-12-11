@@ -172,6 +172,10 @@ Copy-Item -Recurse -Force "$env:TEMP\hot-topic-video\skills\hot-topic-video" "$H
 
 ## 常见问题
 
+### 能在 ChatCut 应用里直接触发吗
+
+不能。ChatCut 应用内置助手有自己的剪辑预设，不加载 Agent Skills 技能。这个技能要在 Codex、Claude Code、ZCode 这类支持技能的对话里触发；制作阶段由技能通过 ChatCut 插件反过来驱动 ChatCut 干活。
+
 ### 技能反过来向我要热点或素材
 
 出选题是技能的第一步，触发后它应该自动抓榜，不需要你提供任何素材。遇到这种回复，先确认已装的是 1.3.3 及以上（SKILL.md 开头有“这是主动型流程”一段，`npx skills update hot-topic-video` 更新），再重开对话触发；还不行就明确说“先运行 SKILL.md 第一步的抓榜脚本”。
