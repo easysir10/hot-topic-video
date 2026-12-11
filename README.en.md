@@ -15,8 +15,9 @@ Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Cod
 ## Features
 
 - **Four lists, one pass**: fetches Zhihu, Toutiao, Bilibili and Baidu trending lists and ranks topics by on-list evidence
-- **Four topic categories**: science principles, daily-life tips, scam breakdowns, health myths; politics, military and criminal-case topics are filtered out automatically
-- **Heat first**: evergreen trivia without a news hook never poses as a hot topic, and single-list topics below rank 20 don't make the cut
+- **Eight topic categories**: science principles, daily-life tips, scam breakdowns, health myths, plus four high-resonance kinds — people skills & boundaries, psychology & emotions, money habits & spending decisions, legal & rights basics; politics, military and criminal-case topics are filtered out automatically
+- **Heat first**: plain trivia never poses as a hot topic — counter-intuitive and broadly relatable evergreen topics qualify on their own merit and get flagged; single-list topics below rank 20 don't make the cut
+- **Retention first**: a counter-intuitive hook in the first 3 seconds, a unified cover and opening formula, and an end-of-video "next episode" teaser that chains videos into a series — every detail designed for watch-through
 - **Automatic dedup**: every confirmed topic is recorded; same-subject and same-event topics never come up twice
 - **Style confirmation**: each video gets a recommended style plus alternatives from ChatCut's built-in style catalog; production starts only after you confirm
 - **Local export**: 1080×1920 MP4 exported locally at no credit cost, only on your explicit say-so
@@ -35,7 +36,7 @@ Three steps; each step pauses and waits for your reply:
 
 Publishing to Douyin or other platforms is out of scope. The videos are AI-generated; make the platform-required declaration when publishing.
 
-Topics fall into four categories: science principles, daily-life tips & practical know-how, scam breakdowns, health myths. Each category maps to one visual style; the style menu is editable.
+Topics fall into eight categories: science principles, daily-life tips & practical know-how, scam breakdowns, health myths, people skills & boundaries, psychology & emotions, money habits & spending decisions, and legal & rights basics. Each category maps to one visual style; the style menu is editable.
 
 ## Requirements
 
@@ -150,8 +151,8 @@ If you only want topics for now, don't reply with numbers after the step-2 list.
 
 | To change | Edit |
 | --- | --- |
-| Visual & tone style of the four categories | `skills/hot-topic-video/references/style-menu.md` |
-| Voiceover voice, subtitle style, ending call-to-action | `skills/hot-topic-video/references/account-profile.md` |
+| Visual & tone style of the eight categories | `skills/hot-topic-video/references/style-menu.md` |
+| Voiceover voice, subtitle style, opening hook and ending call-to-action | `skills/hot-topic-video/references/account-profile.md` |
 | Topic rules, filters, process steps | `skills/hot-topic-video/SKILL.md` |
 | Record of covered topics (used for automatic dedup) | `skills/hot-topic-video/records/topic-history.md` |
 
@@ -205,7 +206,7 @@ hot-topic-video/
 ├── skills/hot-topic-video/            the skill itself; this directory gets copied on install
 │   ├── SKILL.md                       process instructions for the agent (Chinese)
 │   ├── references/
-│   │   ├── style-menu.md              styles for the four categories (Chinese)
+│   │   ├── style-menu.md              styles for the eight categories (Chinese)
 │   │   └── account-profile.md         account constants (Chinese; the file edited at runtime)
 │   ├── records/
 │   │   └── topic-history.md           daily record of confirmed topics, used for dedup

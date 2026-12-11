@@ -12,7 +12,7 @@
       "name": "hot-topic-video",
       "source": "./",
       "description": "Daily hot-topic picker and vertical short-video maker with ChatCut: fetches trending lists from Zhihu, Toutiao, Bilibili and Baidu, shortlists the top 8 topics to choose from, and turns each confirmed topic into a 9:16 video after user review; no auto-publishing. 每日热点选题与短视频制作：抓取知乎、头条、B站、百度热榜，筛出前 8 个选题让人挑，再用 ChatCut 逐个做成竖屏短视频，用户看过确认后才导出，不自动发布。",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "homepage": "https://github.com/easysir10/hot-topic-video",
       "keywords": [
         "hot-topics",
