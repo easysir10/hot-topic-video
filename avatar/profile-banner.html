@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#2B3833;overflow:hidden}</style>
+</head>
+<body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33413C"/>
+      <stop offset="0.42" stop-color="#2B3833"/>
+      <stop offset="1" stop-color="#222D29"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+
+  <!-- faint notebook rules (lower half, expanded view) -->
+  <g stroke="#3E4E48" stroke-width="2">
+    <line x1="120" y1="1100" x2="960" y2="1100"/>
+    <line x1="120" y1="1230" x2="960" y2="1230"/>
+    <line x1="120" y1="1360" x2="960" y2="1360"/>
+    <line x1="120" y1="1490" x2="960" y2="1490"/>
+    <line x1="120" y1="1620" x2="960" y2="1620"/>
+    <line x1="120" y1="1750" x2="960" y2="1750"/>
+  </g>
+  <!-- red-ish margin line like a notebook -->
+  <line x1="150" y1="1000" x2="150" y2="1850" stroke="#E5484D" stroke-width="3" opacity="0.45"/>
+
+  <!-- faint giant watermark -->
+  <text x="540" y="1560" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-weight="900" font-size="230" fill="#3A4A44">说明书</text>
+
+  <!-- top ribbon -->
+  <path d="M 900 0 h 84 v 128 l -42 -40 l -42 40 z" fill="#FF7A3D"/>
+
+  <!-- top label -->
+  <text x="90" y="128" font-family="'Microsoft YaHei',sans-serif" font-size="34" letter-spacing="10" fill="#9FB8AA">RENJIAN MANUAL · 每日一页</text>
+  <line x1="90" y1="152" x2="330" y2="152" stroke="#FF7A3D" stroke-width="4"/>
+
+  <!-- hero tagline -->
+  <text x="90" y="244" font-family="'Microsoft YaHei',sans-serif" font-weight="700" font-size="76" fill="#FFFFFF">世界没附带说明书，</text>
+  <text x="90" y="352" font-family="'Microsoft YaHei',sans-serif" font-weight="700" font-size="76" fill="#FFFFFF">这里每天<tspan fill="#FF7A3D">补一页</tspan>。</text>
+
+  <!-- category chips -->
+  <g font-family="'Microsoft YaHei',sans-serif" font-size="38" font-weight="700">
+    <g>
+      <rect x="90" y="404" width="196" height="76" rx="38" fill="none" stroke="#5C7A6E" stroke-width="3"/>
+      <text x="188" y="454" text-anchor="middle" fill="#DFE9E3">原 理</text>
+    </g>
+    <g>
+      <rect x="314" y="404" width="196" height="76" rx="38" fill="none" stroke="#5C7A6E" stroke-width="3"/>
+      <text x="412" y="454" text-anchor="middle" fill="#DFE9E3">技 巧</text>
+    </g>
+    <g>
+      <rect x="538" y="404" width="196" height="76" rx="38" fill="none" stroke="#5C7A6E" stroke-width="3"/>
+      <text x="636" y="454" text-anchor="middle" fill="#DFE9E3">避 坑</text>
+    </g>
+    <g>
+      <rect x="762" y="404" width="196" height="76" rx="38" fill="none" stroke="#5C7A6E" stroke-width="3"/>
+      <text x="860" y="454" text-anchor="middle" fill="#DFE9E3">辟 谣</text>
+    </g>
+  </g>
+
+  <!-- update line -->
+  <g font-family="'Microsoft YaHei',sans-serif">
+    <text x="90" y="546" font-size="32" fill="#8FA6A0">每天更新 1 页 · 已更新至第</text>
+    <text x="492" y="546" font-size="32" fill="#FF7A3D" font-weight="700">365</text>
+    <text x="568" y="546" font-size="32" fill="#8FA6A0">页</text>
+  </g>
+
+  <!-- lower half: expanded-view content -->
+  <g font-family="'Microsoft YaHei',sans-serif">
+    <text x="150" y="1085" font-size="30" fill="#7E948C">✓ 两条独立来源核实，不编不抄</text>
+    <text x="150" y="1215" font-size="30" fill="#7E948C">✓ 每条只讲一个问题，60 秒内讲透</text>
+    <text x="150" y="1345" font-size="30" fill="#7E948C">✓ 不点名指责任何人，只拆套路</text>
+    <text x="150" y="1475" font-size="30" fill="#7E948C">✓ 健康结论以权威机构为准</text>
+    <text x="150" y="1605" font-size="30" fill="#7E948C">✓ 看完就能用，今天就能上手</text>
+    <text x="150" y="1735" font-size="30" fill="#7E948C">✓ 不自动发布，每条都经人工确认</text>
+  </g>
+
+  <!-- footer -->
+  <g font-family="'Microsoft YaHei',sans-serif">
+    <rect x="90" y="1816" width="900" height="2" fill="#3E4E48"/>
+    <text x="90" y="1884" font-size="30" fill="#648077">人间说明书 · 共 365 页</text>
+    <text x="990" y="1884" text-anchor="end" font-size="30" fill="#FF7A3D" font-weight="700">使用前请先关注 ↗</text>
+  </g>
+</svg>
+</body>
+</html>
