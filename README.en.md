@@ -19,7 +19,7 @@ Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Cod
 - **Heat first**: plain trivia never poses as a hot topic — counter-intuitive and broadly relatable evergreen topics qualify on their own merit and get flagged; single-list topics below rank 20 don't make the cut
 - **Retention first**: a counter-intuitive hook in the first 3 seconds, a unified cover and opening formula, and an end-of-video follow call-to-action — every detail designed for watch-through
 - **Automatic dedup**: every confirmed topic is recorded; same-subject and same-event topics never come up twice
-- **Style confirmation**: each video gets a recommended style plus alternatives from ChatCut's built-in style catalog; production starts only after you confirm
+- **ChatCut picks the look**: style is recommended per topic by ChatCut's built-in skills with alternatives, voice options come with auditions; production starts only after you confirm
 - **Local export**: 1080×1920 MP4 exported locally at no credit cost, only on your explicit say-so
 
 The videos themselves are in Chinese and target Chinese platforms, so the skill's on-screen output (topic listings, reports, captions) is presented in Chinese. Requests and replies in English work throughout.
@@ -151,7 +151,7 @@ If you only want topics for now, don't reply with numbers after the step-2 list.
 
 | To change | Edit |
 | --- | --- |
-| Visual & tone style of the eight categories | `skills/hot-topic-video/references/style-menu.md` |
+| Fallback visual specs (no ChatCut) for the eight categories | `skills/hot-topic-video/references/style-menu.md` |
 | Voiceover voice, subtitle style, opening hook and ending call-to-action | `skills/hot-topic-video/references/account-profile.md` |
 | Topic rules, filters, process steps | `skills/hot-topic-video/SKILL.md` |
 | Record of covered topics (used for automatic dedup) | `skills/hot-topic-video/records/topic-history.md` |
@@ -206,7 +206,7 @@ hot-topic-video/
 ├── skills/hot-topic-video/            the skill itself; this directory gets copied on install
 │   ├── SKILL.md                       process instructions for the agent (Chinese)
 │   ├── references/
-│   │   ├── style-menu.md              styles for the eight categories (Chinese)
+│   │   ├── style-menu.md              fallback visual specs for the eight categories (Chinese)
 │   │   └── account-profile.md         account constants (Chinese; the file edited at runtime)
 │   ├── records/
 │   │   └── topic-history.md           daily record of confirmed topics, used for dedup

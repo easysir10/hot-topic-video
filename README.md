@@ -19,7 +19,7 @@
 - **热度优先**：纯涨知识的冷知识不冒充热门；反常识和高共鸣的常青题可凭自身入选并标注，单榜 20 名开外不入选
 - **完播优先**：开头 3 秒反常识钩子、统一封面和开头句式、结尾引导关注，为完播率做每一处设计
 - **选题去重**：每天确认的选题自动记录，同主题、同事件不再重复出题
-- **风格确认**：每条视频给推荐风格和备选，优先用 ChatCut 内置风格库，用户确认后才制作
+- **风格音色 ChatCut 推荐**：风格由 ChatCut 内置技能按选题推荐并给备选，配音音色一并推荐试听，用户确认后才制作，不做人为限制
 - **本地导出**：1080×1920 MP4 本地导出不扣积分，明确说导出才导
 
 ## 它怎么工作
@@ -149,7 +149,7 @@ Copy-Item -Recurse -Force "$env:TEMP\hot-topic-video\skills\hot-topic-video" "$H
 
 | 想改什么 | 改哪个文件 |
 | --- | --- |
-| 八类选题的画面和语气风格 | `skills/hot-topic-video/references/style-menu.md` |
+| 无 ChatCut 时兜底的画面规格（八类选题） | `skills/hot-topic-video/references/style-menu.md` |
 | 旁白音色、字幕样式、开头钩子与结尾引导 | `skills/hot-topic-video/references/account-profile.md` |
 | 选题规则、筛选条件、流程步骤 | `skills/hot-topic-video/SKILL.md` |
 | 已做选题的记录（出选题时自动去重用） | `skills/hot-topic-video/records/topic-history.md` |
@@ -210,7 +210,7 @@ hot-topic-video/
 ├── skills/hot-topic-video/            技能本体，安装时拷贝的就是这个目录
 │   ├── SKILL.md                       给 Agent 看的流程指令
 │   ├── references/
-│   │   ├── style-menu.md              八类选题对应的风格
+│   │   ├── style-menu.md              八类选题的兜底画面规格
 │   │   └── account-profile.md         账号固定元素
 │   ├── records/
 │   │   └── topic-history.md           每日已确认选题的记录，出选题时用来去重

@@ -4,7 +4,7 @@ description: "每日热点选题与短视频制作：抓取知乎、头条、B�
 compatibility: "需要 Python 3.8 及以上，需要能访问知乎、今日头条、B站、百度；第二步需要当前环境里有 ChatCut 的工具。| Requires Python 3.8+ and access to Zhihu, Toutiao, Bilibili and Baidu; step 2 requires ChatCut tools in the current environment."
 metadata:
   author: easysir10
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # 热点选题短视频
@@ -123,7 +123,7 @@ ChatCut 的具体操作按机器上已有的技能来：旁白看 `chatcut-audio
    - 这些废话直接不写：空洞导语（"很多人不知道""在这个时代"）、广播腔过渡（"接下来我们来看看""首先/其次/最后"）、同一意思换个说法再讲一遍、为凑秒数加的例子和感叹。
    - 求关注的话只放在结尾卡（引导语见 account-profile），正文中段绝不出现。
    - 写完逐句自查：删掉这句，信息量有没有变少？没有就删。旁白字数远低于预算不是问题，注水才是。
-3. **先定风格和报价，等用户确认。** 风格不要自己定。每个选题给出推荐风格和 1–2 个备选：有 ChatCut 工具时，先用 `chatcut-create-motion-graphics` 的 `list_presets` 查已发布的风格（中文场景筛 cjk），按 `references/style-menu.md` 对应"风格名"的基调挑出 3–4 个，连同名称和缩略图给用户挑，标注推荐；没有 ChatCut 或没有匹配的已发布风格时，按风格菜单的类型映射给推荐和备选。用户说"你来定"就按推荐应用，不再追问。风格连同这一批预计扣的积分一起报给用户，风格和报价都确认了才开始生成；同一批不用逐条再问。
+3. **先定风格、音色和报价，等用户确认。** 风格和配音音色都让 ChatCut 推荐，不要自己定，也不要用风格菜单的类型映射去限制它。有 ChatCut 工具时：风格用它的内置风格技能按选题内容推荐最合适的（可先用 `chatcut-create-motion-graphics` 的 `list_presets` 查已发布的风格，中文场景筛 cjk），每个选题给出首推风格和 1–2 个备选，连同名称、缩略图和一句推荐理由给用户挑；音色让 `chatcut-audio` 的音色库推荐 2–3 个供试听，第一次选定后把音色名写回 `references/account-profile.md` 固定。用户确认后才继续；说"你来定"就按首推应用，不再追问。风格连同这一批预计扣的积分一起报给用户，都确认了才开始生成；同一批不用逐条再问。没有 ChatCut 工具时，才按 `references/style-menu.md` 的类型映射给推荐和备选。
 4. **按确认的风格制作。** 一个项目只用一个风格。用户选了已发布风格就用 `apply_preset` 应用，整套色板、中文字体、动效和字幕模板由 ChatCut 落地，画面不另起炉灶；个别画面没有现成组件时，按该风格的 style-guide 补做。没用已发布风格时，才按 `references/style-menu.md` 的规格手工搭画面，不要在规格之外自由发挥。竖屏 9:16，全程中文字幕。字幕要做成花字或动态字幕用 `chatcut-caption-template-impl`；实拍素材色调不统一用 `chatcut-color-grading`。
 
    画面必须是动画，不是图片轮播：所有元素都要有入场和强调动效，旁白讲到哪个要点，对应元素就在那个时刻出现；任何画面静止超过 3 秒即不合格。动效和动画字卡用 `chatcut-create-motion-graphics` 制作；实拍图片只是素材层，必须叠加推近、平移、视差这类运动再使用。最后按 `references/account-profile.md` 的统一封面版式出一张封面帧，钩子大字用当期风格色板，和首句大字卡同句。
