@@ -18,6 +18,7 @@ Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Cod
 - **Eight topic categories**: science principles, daily-life tips, scam breakdowns, health myths, plus four high-resonance kinds — people skills & boundaries, psychology & emotions, money habits & spending decisions, legal & rights basics; politics, military and criminal-case topics are filtered out automatically
 - **Heat first**: plain trivia never poses as a hot topic — counter-intuitive and broadly relatable evergreen topics qualify on their own merit and get flagged; single-list topics below rank 20 don't make the cut
 - **Retention first**: a counter-intuitive hook in the first 3 seconds, a unified cover and opening formula, and an end-of-video follow call-to-action — every detail designed for watch-through
+- **Credit-frugal**: voiceover text is confirmed before generation, topic research opens as few pages as possible, and self-checks sample key frames
 - **Automatic dedup**: every confirmed topic is recorded; same-subject and same-event topics never come up twice
 - **ChatCut picks the look**: style is recommended per topic by ChatCut's built-in skills with alternatives, voice options come with auditions; production starts only after you confirm
 - **Local export**: 1080×1920 MP4 exported locally at no credit cost, only on your explicit say-so
@@ -31,7 +32,7 @@ Three steps; each step pauses and waits for your reply:
 | Step | What the skill does | What you do |
 | --- | --- | --- |
 | 1 Pick topics | Fetch four trending lists, exclude previously covered topics, filter out sensitive ones (politics, military, criminal cases), verify sources by opening each one, present the top 8 | Reply with numbers, e.g. "do 1 and 3" |
-| 2 Produce | Create a ChatCut project per topic, generate voiceover, visuals and subtitles, plus publish copy | Review and comment, or ask for the next one |
+| 2 Produce | Create a ChatCut project per topic; voiceover text is confirmed with you first (free), then voiceover, visuals and subtitles are generated, plus publish copy | Review and comment, or ask for the next one |
 | 3 Export | Export the items you name as 1080×1920 MP4 | Export happens only on your explicit "export" |
 
 Publishing to Douyin or other platforms is out of scope. The videos are AI-generated; make the platform-required declaration when publishing.
@@ -141,7 +142,7 @@ Ask in your conversation, e.g. "any hot topics I can turn into a short video tod
    ```
 
 3. You reply with the numbers, e.g. "do 1 and 3" — as many as you pick. The skill records the chosen topics into its topic history, so they never come up again.
-4. The skill presents a recommended style plus alternatives per video (picked from ChatCut's built-in style catalog first), together with the estimated credit cost, and waits for your confirmation before producing. After each video it stops with the project name, full voiceover and publish copy.
+4. The skill presents ChatCut's recommended style plus alternatives per video, together with the estimated credit cost. After you confirm, it shows you the voiceover text first — reviewing text costs nothing — and only generates once you approve it. After each video it stops with the project name, full voiceover and publish copy.
 5. You review. Ask for changes ("subtitles on #3 are too small"); it fixes and stops again for your review. When satisfied, move to the next one.
 6. After reviewing everything, say "export #1". The skill exports the MP4 and gives you the path.
 
@@ -199,7 +200,7 @@ It may have been covered before: every confirmed topic is recorded in `skills/ho
 
 ### How many credits does production cost
 
-ChatCut voiceover costs 0.8 credits per 1,000 characters — roughly 0.2 credits for a 60-second narration. The rest floats with usage, so the skill quotes before generating.
+ChatCut voiceover costs 0.8 credits per 1,000 characters — roughly 0.2 credits for a 60-second narration. The rest floats with usage, so the skill quotes before generating and keeps usage down: voiceover text is confirmed before generation (text edits cost nothing), post-review fixes favor text layers and regenerate only affected parts, self-checks sample key frames, and topic research opens as few pages as possible.
 
 ## Development
 
