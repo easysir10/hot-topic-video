@@ -6,7 +6,7 @@
 
 English | [简体中文](README.md)
 
-An agent skill that turns each day's trending lists into publishable short videos. It fetches the trending lists of Zhihu, Toutiao, Bilibili and Baidu, shortlists 8 topics for you to pick, then turns each chosen topic into a vertical short video with ChatCut. Nothing exports until you have reviewed and confirmed; nothing ever auto-publishes.
+An agent skill that turns each day's trending lists into publishable short videos. By default it fetches the trending lists of Zhihu, Toutiao, Bilibili and Baidu and shortlists 8 topics for you to pick; you can also pass a topic (e.g. "pick topics around honey"), and it searches the web for candidates around that theme instead. Chosen topics are then turned into vertical short videos with ChatCut. Nothing exports until you have reviewed and confirmed; nothing ever auto-publishes.
 
 Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, ZCode and other agents.
 
@@ -15,6 +15,7 @@ Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Cod
 ## Features
 
 - **Four lists, one pass**: fetches Zhihu, Toutiao, Bilibili and Baidu trending lists and ranks topics by on-list evidence
+- **Topic-driven picks**: say "pick topics around honey" or "topic: psychology" and it gathers candidates from web search around that theme; without a topic it fetches the trending lists automatically
 - **Eight topic categories**: science principles, daily-life tips, scam breakdowns, health myths, plus four high-resonance kinds — people skills & boundaries, psychology & emotions, money habits & spending decisions, legal & rights basics; politics, military and criminal-case topics are filtered out automatically
 - **Heat first**: plain trivia never poses as a hot topic — counter-intuitive and broadly relatable evergreen topics qualify on their own merit and get flagged; single-list topics below rank 20 don't make the cut
 - **Retention first**: a counter-intuitive hook in the first 3 seconds, a unified cover and opening formula, and an end-of-video follow call-to-action — every detail designed for watch-through
@@ -31,7 +32,7 @@ Three steps; each step pauses and waits for your reply:
 
 | Step | What the skill does | What you do |
 | --- | --- | --- |
-| 1 Pick topics | Fetch four trending lists, exclude previously covered topics, filter out sensitive ones (politics, military, criminal cases), verify sources by opening each one, present the top 8 | Reply with numbers, e.g. "do 1 and 3" |
+| 1 Pick topics | By default fetch four trending lists — name a topic and it searches the web around it instead; exclude previously covered topics, filter out sensitive ones (politics, military, criminal cases), verify sources by opening each one, present the top 8 | Reply with numbers, e.g. "do 1 and 3" |
 | 2 Produce | Create a ChatCut project per topic; voiceover text is confirmed with you first (free), then voiceover, visuals and subtitles are generated, plus publish copy | Review and comment, or ask for the next one |
 | 3 Export | Export the items you name as 1080×1920 MP4 | Export happens only on your explicit "export" |
 
@@ -127,6 +128,8 @@ These commands install to `~/.agents/skills/`, which Codex, ZCode and others all
 ### Triggering
 
 Ask in your conversation, e.g. "any hot topics I can turn into a short video today?" — requests in either language trigger the skill. You can also invoke it manually: type `/hot-topic-video` in ZCode, `$hot-topic-video` in Codex.
+
+Name a topic and it switches modes: "pick topics around honey" or "topic: psychology" makes it search the web around that theme instead of the trending lists, still presenting 8 organized candidates.
 
 ### A full run
 
