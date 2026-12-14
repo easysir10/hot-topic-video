@@ -21,7 +21,7 @@ Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Cod
 - **Retention first**: a hammer hook in the first 3 seconds, a mid-video escalation roughly every 10 seconds, a numbered-step structure for a sense of progress, visible on-screen change every 2 seconds, a unified cover and opening formula, and an end-of-video follow call-to-action — every detail designed for watch-through
 - **Search-keyword hooks**: every topic comes with the phrases viewers actually search, baked into the publish title and hashtags so each video also picks up search traffic
 - **Monetization hints**: high-payout categories (scam breakdowns, legal, health, money) get priority in topic selection; after export the skill suggests extensions — a 16:9 mid-form version, themed collections, image-text posts
-- **Credit-frugal**: voiceover text is confirmed before generation, topic research opens as few pages as possible, and self-checks sample key frames
+- **Credit-frugal**: voiceover text is confirmed before generation; topic listing opens zero web pages and runs zero searches (the trending lists themselves are the evidence); the script stage verifies only spoken key facts against one authoritative source, summaries first; the visual self-check samples only the first frame; ChatCut generates once, after text and style are confirmed
 - **Automatic dedup**: every confirmed topic is recorded; same-subject and same-event topics never come up twice
 - **Style combos on rotation**: each video gets a recommended "visual style × caption style" combo with alternatives from different visual styles; confirmed combos are saved into a style pool and rotated so no two videos look alike; voice options come with auditions; production starts only after you confirm
 - **Local export**: 1080×1920 MP4 exported locally at no credit cost, only on your explicit say-so
@@ -136,7 +136,7 @@ Name a topic and it switches modes: "pick topics around honey" or "topic: psycho
 ### A full run
 
 1. You ask: any hot topics for a video today?
-2. The skill fetches lists, filters, verifies, then presents 8 topics, each with category, suggested style, estimated duration, heat, sources and hook. Example (shown translated; the actual listing is in Chinese):
+2. The skill fetches the lists, filters, then presents 8 topics (no searches and no web pages opened at this stage), each with category, suggested style, estimated duration, heat, sources and hook. Example (shown translated; the actual listing is in Chinese):
 
    ```text
    1. An 85-year-old signed 107 "cash-on-delivery" parcels in six months — how does the scam work?
