@@ -18,7 +18,9 @@ Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Cod
 - **Topic-driven picks**: say "pick topics around honey" or "topic: psychology" and it gathers candidates from web search around that theme; without a topic it fetches the trending lists automatically
 - **Eight topic categories**: science principles, daily-life tips, scam breakdowns, health myths, plus four high-resonance kinds — people skills & boundaries, psychology & emotions, money habits & spending decisions, legal & rights basics; politics, military and criminal-case topics are filtered out automatically
 - **Heat first**: plain trivia never poses as a hot topic — counter-intuitive and broadly relatable evergreen topics qualify on their own merit and get flagged; single-list topics below rank 20 don't make the cut
-- **Retention first**: a counter-intuitive hook in the first 3 seconds, a unified cover and opening formula, and an end-of-video follow call-to-action — every detail designed for watch-through
+- **Retention first**: a counter-intuitive hook in the first 3 seconds, a mid-video escalation roughly every 10 seconds, a unified cover and opening formula, and an end-of-video follow call-to-action — every detail designed for watch-through
+- **Search-keyword hooks**: every topic comes with the phrases viewers actually search, baked into the publish title and hashtags so each video also picks up search traffic
+- **Monetization hints**: high-payout categories (scam breakdowns, legal, health, money) get priority in topic selection; after export the skill suggests extensions — a 16:9 mid-form version, themed collections, image-text posts
 - **Credit-frugal**: voiceover text is confirmed before generation, topic research opens as few pages as possible, and self-checks sample key frames
 - **Automatic dedup**: every confirmed topic is recorded; same-subject and same-event topics never come up twice
 - **ChatCut picks the look**: style is recommended per topic by ChatCut's built-in skills with alternatives, voice options come with auditions; production starts only after you confirm
@@ -140,6 +142,7 @@ Name a topic and it switches modes: "pick topics around honey" or "topic: psycho
    1. An 85-year-old signed 107 "cash-on-delivery" parcels in six months — how does the scam work?
       Category: scam breakdown | Suggested style: Warning Exposé | Est. 45 s
       Heat: #2 on Baidu, #5 on Zhihu
+      Search terms: cash-on-delivery refuse parcel elderly scam
       Sources: The Paper (read), China.com (read)
       Hook: if you have elders at home this could hit them — warn them today
    ```
