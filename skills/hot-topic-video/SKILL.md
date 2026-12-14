@@ -4,7 +4,7 @@ description: "每日热点选题与短视频制作：默认抓取知乎、头条
 compatibility: "需要 Python 3.8 及以上，需要能访问知乎、今日头条、B站、百度；第二步需要当前环境里有 ChatCut 的工具。| Requires Python 3.8+ and access to Zhihu, Toutiao, Bilibili and Baidu; step 2 requires ChatCut tools in the current environment."
 metadata:
   author: easysir10
-  version: "1.16.0"
+  version: "1.16.1"
 ---
 
 # 热点选题短视频
