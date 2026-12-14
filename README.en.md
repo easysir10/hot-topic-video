@@ -23,7 +23,7 @@ Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Cod
 - **Monetization hints**: high-payout categories (scam breakdowns, legal, health, money) get priority in topic selection; after export the skill suggests extensions — a 16:9 mid-form version, themed collections, image-text posts
 - **Credit-frugal**: voiceover text is confirmed before generation, topic research opens as few pages as possible, and self-checks sample key frames
 - **Automatic dedup**: every confirmed topic is recorded; same-subject and same-event topics never come up twice
-- **ChatCut picks the look**: style is recommended per topic by ChatCut's built-in skills with alternatives, voice options come with auditions; production starts only after you confirm
+- **Style combos on rotation**: each video gets a recommended "visual style × caption style" combo with alternatives from different visual styles; confirmed combos are saved into a style pool and rotated so no two videos look alike; voice options come with auditions; production starts only after you confirm
 - **Local export**: 1080×1920 MP4 exported locally at no credit cost, only on your explicit say-so
 
 The videos themselves are in Chinese and target Chinese platforms, so the skill's on-screen output (topic listings, reports, captions) is presented in Chinese. Requests and replies in English work throughout.
@@ -40,7 +40,7 @@ Three steps; each step pauses and waits for your reply:
 
 Publishing to Douyin or other platforms is out of scope. The videos are AI-generated; make the platform-required declaration when publishing.
 
-Topics fall into eight categories: science principles, daily-life tips & practical know-how, scam breakdowns, health myths, people skills & boundaries, psychology & emotions, money habits & spending decisions, and legal & rights basics. Each category maps to one visual style; the style menu is editable.
+Topics fall into eight categories: science principles, daily-life tips & practical know-how, scam breakdowns, health myths, people skills & boundaries, psychology & emotions, money habits & spending decisions, and legal & rights basics. Each category maps to a visual style combo (caption direction and palette variants included; consecutive videos in one category rotate variants); the style menu is editable.
 
 ## Requirements
 
@@ -148,7 +148,7 @@ Name a topic and it switches modes: "pick topics around honey" or "topic: psycho
    ```
 
 3. You reply with the numbers, e.g. "do 1 and 3" — as many as you pick. The skill records the chosen topics into its topic history, so they never come up again.
-4. The skill presents ChatCut's recommended style plus alternatives per video, together with the estimated credit cost. After you confirm, it shows you the voiceover text first — reviewing text costs nothing — and only generates once you approve it. After each video it stops with the project name, full voiceover and publish copy.
+4. The skill presents ChatCut's recommended style combo plus alternatives per video (alternatives come from different visual styles), together with the estimated credit cost. After you confirm, it shows you the voiceover text first — reviewing text costs nothing — and only generates once you approve it. After each video it stops with the project name, full voiceover and publish copy.
 5. You review. Ask for changes ("subtitles on #3 are too small"); it fixes and stops again for your review. When satisfied, move to the next one.
 6. After reviewing everything, say "export #1". The skill exports the MP4 and gives you the path.
 
@@ -159,13 +159,13 @@ If you only want topics for now, don't reply with numbers after the step-2 list.
 | To change | Edit |
 | --- | --- |
 | Fallback visual specs (no ChatCut) for the eight categories | `skills/hot-topic-video/references/style-menu.md` |
-| Voiceover voice, subtitle style, opening hook and ending call-to-action | `skills/hot-topic-video/references/account-profile.md` |
+| Voiceover voice, subtitle style, style pool, opening hook and ending call-to-action | `skills/hot-topic-video/references/account-profile.md` |
 | Topic rules, filters, process steps | `skills/hot-topic-video/SKILL.md` |
 | Record of covered topics (used for automatic dedup) | `skills/hot-topic-video/records/topic-history.md` |
 
 Agent-facing files are documented in Chinese only; agents read them fine, and the skill's bilingual `description` handles English triggering. Runtime edits — the account profile settings and the topic history entries — always go into the canonical files listed above.
 
-Voice and subtitle style default to "TBD". After the first production run, fill the chosen names into `account-profile.md` and they will be reused from then on.
+The voice defaults to "TBD". After the first production run, fill the chosen name into `account-profile.md` and it will be reused from then on; confirmed style combos are likewise saved into that file's style pool and rotated automatically.
 
 Skills installed via options 1 or 2 are repo copies; updating overwrites local changes — including your account profile settings and the accumulated topic history. To keep your own configuration and topic history long-term, install via option 3 or symlink as described in "Development" below.
 
