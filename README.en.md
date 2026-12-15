@@ -16,7 +16,7 @@ Follows the [Agent Skills](https://agentskills.io) standard; works in Claude Cod
 
 - **Four lists, one pass**: fetches Zhihu, Toutiao, Bilibili and Baidu trending lists and ranks topics by on-list evidence
 - **Topic-driven picks**: say "pick topics around honey" or "topic: psychology" and it gathers candidates from web search around that theme; without a topic it fetches the trending lists automatically
-- **Eight topic categories**: science principles, daily-life tips, scam breakdowns, health myths, plus four high-resonance kinds — people skills & boundaries, psychology & emotions, money habits & spending decisions, legal & rights basics; politics, military and criminal-case topics are filtered out automatically
+- **Nine topic categories**: science principles, daily-life tips, scam breakdowns, health myths, plus four high-resonance kinds — people skills & boundaries, psychology & emotions, money habits & spending decisions, legal & rights basics — and breaking-news reporting: trending news events make the list too, produced as pure reporting (facts from official statements and authoritative media only, no commentary, no explainers, the question handed to the audience); commentary pieces, unverified claims and military topics are still filtered out automatically
 - **Heat first**: plain trivia never poses as a hot topic — counter-intuitive and broadly relatable evergreen topics qualify on their own merit and get flagged; single-list topics below rank 20 don't make the cut
 - **Retention first**: a hammer hook in the first 3 seconds, a mid-video escalation roughly every 10 seconds, a numbered-step structure for a sense of progress, visible on-screen change every 2 seconds, a unified cover and opening formula, and an end-of-video follow call-to-action — every detail designed for watch-through
 - **Search-keyword hooks**: every topic comes with the phrases viewers actually search, baked into the publish title and hashtags so each video also picks up search traffic
@@ -34,13 +34,13 @@ Three steps; each step pauses and waits for your reply:
 
 | Step | What the skill does | What you do |
 | --- | --- | --- |
-| 1 Pick topics | By default fetch four trending lists — name a topic and it searches the web around it instead; exclude previously covered topics, filter out sensitive ones (politics, military, criminal cases), verify sources by opening each one, present the top 8 | Reply with numbers, e.g. "do 1 and 3" |
+| 1 Pick topics | By default fetch four trending lists — name a topic and it searches the web around it instead; exclude previously covered topics; trending news events enter in report-only mode (facts only, no commentary, discussion left to the audience); commentary pieces and unverified claims are still filtered out; present the top 8 | Reply with numbers, e.g. "do 1 and 3" |
 | 2 Produce | Create a ChatCut project per topic; voiceover text is confirmed with you first (free), then voiceover, visuals and subtitles are generated, plus publish copy | Review and comment, or ask for the next one |
 | 3 Export | Export the items you name as 1080×1920 MP4 | Export happens only on your explicit "export" |
 
 Publishing to Douyin or other platforms is out of scope. The videos are AI-generated; make the platform-required declaration when publishing.
 
-Topics fall into eight categories: science principles, daily-life tips & practical know-how, scam breakdowns, health myths, people skills & boundaries, psychology & emotions, money habits & spending decisions, and legal & rights basics. Each category maps to a visual style combo (caption direction and palette variants included; consecutive videos in one category rotate variants); the style menu is editable.
+Topics fall into nine categories: science principles, daily-life tips & practical know-how, scam breakdowns, health myths, people skills & boundaries, psychology & emotions, money habits & spending decisions, legal & rights basics, and breaking-news reporting (pure reporting: facts only, no commentary, no explainers, the discussion handed to the audience). Each category maps to a visual style combo (caption direction and palette variants included; consecutive videos in one category rotate variants); the style menu is editable.
 
 ## Requirements
 
@@ -158,7 +158,7 @@ If you only want topics for now, don't reply with numbers after the step-2 list.
 
 | To change | Edit |
 | --- | --- |
-| Fallback visual specs (no ChatCut) for the eight categories | `skills/hot-topic-video/references/style-menu.md` |
+| Fallback visual specs (no ChatCut) for the nine categories | `skills/hot-topic-video/references/style-menu.md` |
 | Voiceover voice, subtitle style, style pool, opening hook and ending call-to-action | `skills/hot-topic-video/references/account-profile.md` |
 | Topic rules, filters, process steps | `skills/hot-topic-video/SKILL.md` |
 | Record of covered topics (used for automatic dedup) | `skills/hot-topic-video/records/topic-history.md` |
@@ -217,7 +217,7 @@ hot-topic-video/
 ├── skills/hot-topic-video/            the skill itself; this directory gets copied on install
 │   ├── SKILL.md                       process instructions for the agent (Chinese)
 │   ├── references/
-│   │   ├── style-menu.md              fallback visual specs for the eight categories (Chinese)
+│   │   ├── style-menu.md              fallback visual specs for the nine categories (Chinese)
 │   │   └── account-profile.md         account constants (Chinese; the file edited at runtime)
 │   ├── records/
 │   │   └── topic-history.md           daily record of confirmed topics, used for dedup
